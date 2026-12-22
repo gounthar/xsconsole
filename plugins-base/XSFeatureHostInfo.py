@@ -31,7 +31,7 @@ class XSFeatureHostInfo:
         try:
             cpuUsage = localHostMetrics['cpuusage']
             cpuUsage = max(0.0, min(1.0, cpuUsage))
-            cpuUsageStr = "%d%% of %d CPUs" % (int(cpuUsage * 100), localHostMetrics['numcpus'])
+            cpuUsageStr = "%s of %d CPUs" % (UsageUtils.PercentString(cpuUsage), localHostMetrics['numcpus'])
         except Exception as e:
             cpuUsageStr = Lang('<Unavailable>')
 

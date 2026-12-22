@@ -62,7 +62,7 @@ class XSFeatureVMInfo:
                 numCPUs = vmMetrics['numcpus']
                 if isRunning and cpuUsage is not None:
                     cpuUsage = max(0, min(cpuUsage, 1))
-                    cpuUsageStr = "%d%% of %d CPUs" % (int(cpuUsage * 100), numCPUs)
+                    cpuUsageStr = "%s of %d CPUs" % (UsageUtils.PercentString(cpuUsage), numCPUs)
                 else:
                     cpuUsageStr = Lang('<Unavailable>')
 

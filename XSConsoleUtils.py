@@ -271,6 +271,14 @@ class IPUtils:
             cls.AssertValidCIFSDirectoryName(subName)
         return inName
 
+class UsageUtils:
+    @classmethod
+    def PercentString(cls, inFraction):
+        """Whole percents, rounded down, but a usage above 0 and below 1% is not shown as 0%"""
+        if 0 < inFraction < 0.01:
+            return '<1%'
+        return '%d%%' % int(inFraction * 100)
+
 class SizeUtils:
     @classmethod
     def BinarySizeString(cls, inBytes, inInFix = None):
